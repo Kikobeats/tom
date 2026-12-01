@@ -47,6 +47,23 @@ allRoutes.forEach(pathname => {
   })
 })
 
+test('payment only exposes the webhook', t => {
+  t.deepEqual(Object.keys(createTom(createMockConfig()).payment), ['webhook'])
+})
+
+;['/payment/session', '/payment/update'].forEach(pathname => {
+  test(`POST ${pathname} is not served`, async t => {
+    const apiUrl = await getApiUrl(t)
+    const { statusCode, body } = await got.post(new URL(pathname, apiUrl), {
+      json: {},
+      throwHttpErrors: false,
+      responseType: 'json'
+    })
+    t.is(statusCode, 405)
+    t.deepEqual(body, { status: 'fail', message: 'HTTP Method Not Allowed' })
+  })
+})
+
 test('unmatched route', async t => {
   const apiUrl = await getApiUrl(t)
   const { statusCode, body } = await got(new URL('/foo/bar', apiUrl), {

@@ -12,7 +12,7 @@
 
 **tom** 🐶 is a backoffice for your projects, oriented for doing things like:
 
-- Handle [payments](#payment) workflow (  create customers, subscribe to plans) using Stripe.
+- Handle [payment](#payment) events from Stripe webhooks.
 - Send notifications ([email](notificationemail)/[Slack](notificationslack)/[Telegram](notificationtelegram)), even based on a template.
 - Easy to extend & customize using [Event System](#event-system).
 - Chainable actions, running them on [series](batchseries) or [parallel](batchparallel).
@@ -151,8 +151,8 @@ Additionally, you can setup some extra company fields to unlock certain **tom** 
 Every time **tom** 🐶 execute a command successfully it will be emit an event:
 
 ```js
-// Register stats for payment session
-tom.on('payment:session', async data => {
+// Register stats for payment webhook
+tom.on('payment:webhook', async data => {
   const info = await sendAnalytics(data)
   return info
 })
@@ -168,7 +168,7 @@ The events emitted are of 3 hierarchical types:
 
 ```js
 // An event emitted for a command under a category
-tom.on('payment:session', sendAnalytics)
+tom.on('payment:webhook', sendAnalytics)
 
 // An event emitted under a category
 tom.on('payment', sendAnalytics)
@@ -185,26 +185,7 @@ Every command has his own field at [configuration](#configuration).
 
 ### payment
 
-![](https://i.imgur.com/M4qyWPE.png)
-
-It creates new customer and subcribe them to previous declared product plans, using Stripe.
-
-Also, when is necessary, the subscription will be associated applying a tax rate based on the customer geolocation detected.
-
-#### payment:session
-
-<small>`POST`</small>
-
-It validates a Stripe [session](https://stripe.com/docs/api/checkout/sessions/object) previously created via [Stripe Checkout](https://stripe.com/docs/payments/checkout).
-
-##### Data Parameters
-
-###### sessionId
-
-*Required*</br>
-type: `string`
-
-The Stripe [session](https://stripe.com/docs/api/checkout/sessions/create) identifier.
+It receives payment events from Stripe.
 
 #### payment:webhook
 
