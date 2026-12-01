@@ -12,7 +12,7 @@
 
 **tom** 🐶 is a backoffice for your projects, oriented for doing things like:
 
-- Handle [payments](#payment) workflow (  create customers, subscribe to plans) using Stripe.
+- Handle [payment](#payment) events from Stripe webhooks.
 - Send notifications ([email](notificationemail)/[Slack](notificationslack)/[Telegram](notificationtelegram)), even based on a template.
 - Easy to extend & customize using [Event System](#event-system).
 - Chainable actions, running them on [series](batchseries) or [parallel](batchparallel).
