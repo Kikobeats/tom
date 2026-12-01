@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 4.0.0 (2026-12-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* **payment:** payment:session and payment:update are removed, along
+with their /payment/session and /payment/update routes.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+* docs: describe tom by what it still does
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+* docs(payment): remove the checkout screenshot for the deleted session command
+
+* **payment:** remove the session and update commands ([#353](https://github.com/kikobeats/tom-microservice/issues/353)) ([d82daa5](https://github.com/kikobeats/tom-microservice/commit/d82daa58a6c42adc2b0149140f96cd2cb12a5476))
+
 ### 3.10.26 (2026-11-19)
 
 ### 3.10.25 (2026-11-18)
