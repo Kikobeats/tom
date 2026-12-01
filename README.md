@@ -185,8 +185,6 @@ Every command has his own field at [configuration](#configuration).
 
 ### payment
 
-![](https://i.imgur.com/M4qyWPE.png)
-
 It receives payment events from Stripe.
 
 #### payment:webhook
