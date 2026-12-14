@@ -76,7 +76,6 @@
     "concurrently": "latest",
     "coveralls": "latest",
     "cssnano": "latest",
-    "cssnano-preset-advanced": "latest",
     "finepack": "latest",
     "git-authors-cli": "latest",
     "git-dirty": "latest",

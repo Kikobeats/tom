@@ -26,7 +26,7 @@ const css = () =>
       postcss([
         require('postcss-focus'),
         require('cssnano')({
-          preset: require('cssnano-preset-advanced')
+          preset: require('cssnano/presets/advanced')
         })
       ])
     )
