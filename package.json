@@ -47,7 +47,7 @@
     "acho": "~4.0.6",
     "beauty-error": "~1.2.21",
     "cors": "~2.8.5",
-    "helmet": "~8.3.0",
+    "helmet": "~9.0.0",
     "http-body": "~1.0.17",
     "http-compression": "~1.2.0",
     "import-modules": "~2.1.0",
@@ -103,7 +103,7 @@
     "untracked": "latest"
   },
   "engines": {
-    "node": ">= 12"
+    "node": ">= 22"
   },
   "files": [
     "bin",
