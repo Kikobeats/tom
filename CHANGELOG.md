@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 5.0.0 (2026-12-14)
+
+
+### ⚠ BREAKING CHANGES
+
+* **deps:** Node.js 22 or newer is required.
+
+### build
+
+* **deps:** bump helmet to 9 and require Node 22 ([#357](https://github.com/kikobeats/tom-microservice/issues/357)) ([25c719c](https://github.com/kikobeats/tom-microservice/commit/25c719cb3ef84fb3eed4533da7520def96025892)), closes [#355](https://github.com/kikobeats/tom-microservice/issues/355)
+
 ### 4.0.1 (2026-12-14)
 
 ## 4.0.0 (2026-12-01)
