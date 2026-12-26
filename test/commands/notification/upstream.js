@@ -130,7 +130,7 @@ test.serial('telegram sends the message to the chat', async t => {
 for (const [reason, statusCode, payload] of [
   ['an error status', 401, '{"ok":false}'],
   ['an invalid body', 200, '<html>'],
-  ['the token as body', 200, TOKEN]
+  ['the token as body', 200, `bot ${TOKEN}`]
 ]) {
   test.serial(`telegram does not expose the token on ${reason}`, async t => {
     routeHttpsTo(await createUpstream(t, statusCode, payload))
