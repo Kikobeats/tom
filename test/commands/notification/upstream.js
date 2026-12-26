@@ -17,7 +17,7 @@ test.afterEach.always(() => {
   https.request = httpsRequest
 })
 
-const createUpstream = async (t, statusCode, payload) => {
+const createUpstream = async (t, statusCode, payload, headers) => {
   const requests = []
   const server = http.createServer(async (req, res) => {
     const chunks = await req.toArray()
@@ -27,7 +27,7 @@ const createUpstream = async (t, statusCode, payload) => {
       headers: req.headers,
       body: Buffer.concat(chunks).toString()
     })
-    res.statusCode = statusCode
+    res.writeHead(statusCode, headers)
     res.end(payload)
   })
   const url = await listen(server)
@@ -77,14 +77,29 @@ test.serial('slack fails without exposing the webhook', async t => {
   t.false(inspect(error).includes('secret'))
 })
 
-test.serial('slack rejects an invalid webhook without retrying', async t => {
-  await t.throwsAsync(
+test.serial('slack rejects an invalid webhook without exposing it', async t => {
+  const error = await t.throwsAsync(
     createTom(createConfig()).notification.slack({
-      webhook: 'nope',
+      webhook: 'https://hooks.slack.com:port/services/secret',
       text: 'hello'
     }),
     { instanceOf: TypeError, code: 'ERR_INVALID_URL' }
   )
+
+  t.false(inspect(error).includes('secret'))
+})
+
+test.serial('slack does not expose the webhook on a bad redirect', async t => {
+  const upstream = await createUpstream(t, 302, '', { location: 'http://[' })
+  const webhook = new URL('/services/T/B/secret', upstream.url).toString()
+
+  const error = await t.throwsAsync(
+    createTom(createConfig()).notification.slack({ webhook, text: 'hello' }),
+    { code: 'ERR_INVALID_URL' }
+  )
+
+  t.false(inspect(error).includes('secret'))
+  t.false(JSON.stringify(error).includes('secret'))
 })
 
 test.serial('telegram sends the message to the chat', async t => {
@@ -114,7 +129,8 @@ test.serial('telegram sends the message to the chat', async t => {
 
 for (const [reason, statusCode, payload] of [
   ['an error status', 401, '{"ok":false}'],
-  ['an invalid body', 200, '<html>']
+  ['an invalid body', 200, '<html>'],
+  ['a URL as body', 200, 'http://a.b/c']
 ]) {
   test.serial(`telegram does not expose the token on ${reason}`, async t => {
     routeHttpsTo(await createUpstream(t, statusCode, payload))
@@ -128,3 +144,12 @@ for (const [reason, statusCode, payload] of [
     t.false(JSON.stringify(error).includes(TOKEN))
   })
 }
+
+test.serial('telegram names the host of an invalid body', async t => {
+  routeHttpsTo(await createUpstream(t, 200, '<html>'))
+
+  await t.throwsAsync(
+    tomWithTelegram().notification.telegram({ chatId: 42, text: 'hello' }),
+    { message: /in "https:\/\/api\.telegram\.org"$/ }
+  )
+})
