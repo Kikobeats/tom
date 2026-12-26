@@ -2,6 +2,48 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 6.0.0 (2026-12-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* Node.js 22.12 or later is required, to load an ES module
+with require. The message of a failed Slack or Telegram request changes.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+
+* fix: keep webhook and token out of invalid URL errors
+
+A redirect to an invalid location, or a webhook that does not parse, left
+the URL on the error as input and cause.
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+* test: lock the message redaction edges
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+* build!: require Node.js 22.13
+
+Node.js 22.12 prints an ExperimentalWarning when got 16 is loaded with require.
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+* fix: keep the response body out of parse error messages
+
+The JSON parser quotes the body in its message, so a body that echoes the
+token put it back on the error.
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+* test: quote the token in an invalid body
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+### Features
+
+* move to got 16 ([#358](https://github.com/kikobeats/tom-microservice/issues/358)) ([62c216c](https://github.com/kikobeats/tom-microservice/commit/62c216cdd9af844e0def600710c230c7ade2ed64))
+
 ### 5.0.1 (2026-12-15)
 
 ## 5.0.0 (2026-12-14)
