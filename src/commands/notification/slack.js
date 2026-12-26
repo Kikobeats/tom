@@ -1,7 +1,7 @@
 'use strict'
 
 const { has, isNil, get } = require('lodash')
-const got = require('@kikobeats/got')
+const got = require('../../got')
 
 const { ward, is } = require('../../ward')
 const compile = require('../../compile')
@@ -28,7 +28,7 @@ module.exports = ({ config }) => {
     }
 
     // body is returning http status as text
-    const { body } = await got.post(webhook, { json: slackOpts })
+    const { body } = await got.post(new URL(webhook), { json: slackOpts })
 
     return { ...opts, status: body }
   }

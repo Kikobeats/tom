@@ -41,12 +41,12 @@
     "tom"
   ],
   "dependencies": {
-    "@kikobeats/got": "~11.8.9",
     "@kikobeats/time-span": "~1.0.11",
     "@lukeed/ms": "~2.0.2",
     "acho": "~4.0.6",
     "beauty-error": "~1.2.21",
     "cors": "~2.8.5",
+    "got": "~16.3.2",
     "helmet": "~9.0.0",
     "http-body": "~1.0.17",
     "http-compression": "~1.2.0",
@@ -103,7 +103,7 @@
     "untracked": "latest"
   },
   "engines": {
-    "node": ">= 22"
+    "node": ">= 22.12"
   },
   "files": [
     "bin",
