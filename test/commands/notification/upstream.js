@@ -90,7 +90,7 @@ test.serial('slack rejects an invalid webhook without exposing it', async t => {
 })
 
 test.serial('slack does not expose the webhook on a bad redirect', async t => {
-  const upstream = await createUpstream(t, 302, '', { location: 'http://[' })
+  const upstream = await createUpstream(t, 302, '', { location: 'http://[secret' })
   const webhook = new URL('/services/T/B/secret', upstream.url).toString()
 
   const error = await t.throwsAsync(
@@ -146,7 +146,7 @@ for (const [reason, statusCode, payload] of [
 }
 
 test.serial('telegram names the host of an invalid body', async t => {
-  routeHttpsTo(await createUpstream(t, 200, '<html>'))
+  routeHttpsTo(await createUpstream(t, 200, 'http://a.b'))
 
   await t.throwsAsync(
     tomWithTelegram().notification.telegram({ chatId: 42, text: 'hello' }),
