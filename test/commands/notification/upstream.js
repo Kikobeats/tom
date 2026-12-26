@@ -130,7 +130,7 @@ test.serial('telegram sends the message to the chat', async t => {
 for (const [reason, statusCode, payload] of [
   ['an error status', 401, '{"ok":false}'],
   ['an invalid body', 200, '<html>'],
-  ['a URL as body', 200, 'http://a.b/c']
+  ['the token as body', 200, TOKEN]
 ]) {
   test.serial(`telegram does not expose the token on ${reason}`, async t => {
     routeHttpsTo(await createUpstream(t, statusCode, payload))
@@ -146,7 +146,7 @@ for (const [reason, statusCode, payload] of [
 }
 
 test.serial('telegram names the host of an invalid body', async t => {
-  routeHttpsTo(await createUpstream(t, 200, 'http://a.b'))
+  routeHttpsTo(await createUpstream(t, 200, '<html>'))
 
   await t.throwsAsync(
     tomWithTelegram().notification.telegram({ chatId: 42, text: 'hello' }),
