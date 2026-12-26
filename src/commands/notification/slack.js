@@ -1,10 +1,19 @@
 'use strict'
 
 const { has, isNil, get } = require('lodash')
-const got = require('@kikobeats/got')
+const got = require('../../got')
 
 const { ward, is } = require('../../ward')
 const compile = require('../../compile')
+
+const toURL = webhook => {
+  try {
+    return new URL(webhook)
+  } catch (error) {
+    delete error.input
+    throw error
+  }
+}
 
 module.exports = ({ config }) => {
   const templates = get(config, 'slack.template')
@@ -28,7 +37,7 @@ module.exports = ({ config }) => {
     }
 
     // body is returning http status as text
-    const { body } = await got.post(webhook, { json: slackOpts })
+    const { body } = await got.post(toURL(webhook), { json: slackOpts })
 
     return { ...opts, status: body }
   }
